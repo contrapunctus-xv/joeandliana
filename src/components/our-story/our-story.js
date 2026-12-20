@@ -1,10 +1,11 @@
 import React from 'react';
 
 const OurStory = () =>
-    <div className="container" id="ourstory">
+    <div className="container page" id="ourstory">
         <div>
             <h1>Our Story</h1>
-            <div className="text-body" id="story">
+            <div className="row">
+            <div className="col-md-7 text-body">
                 <p>How do two souls in a city of over 8 million find each other?<br/>Online.<br/><br/></p>
                 <p className="subheader">In November 2014, Liana downloaded the dating app, Coffee Meets Bagel,<br/>with low expectations and little hope.<br/> How could an algorithm find love?</p>
                 <p className="subheader">Three days and three uninteresting matches later, she deactivated the app.</p>
@@ -15,14 +16,12 @@ const OurStory = () =>
                 <p className="subheader">Those two days of radio silence after Joe liked his match were disheartening.<br/>The matches expire after a day. Maybe it wasn't meant to be.</p>
                 <p className="subheader">But then, a notice - "One of your bagels liked you!"<br/><br/></p>
             </div>
-            <div id="photo">
-                <img className="berry-photo" src="http://res.cloudinary.com/hfstexbmw/image/upload/v1499661351/joeandliana_DearStacey_Wedding_Photography_long_island0171_q1fgwi.jpg"/>
+            <div className="col-md-5">
+                <img className="photo-frame side-photo" alt="Liana with raspberries" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499661351/joeandliana_DearStacey_Wedding_Photography_long_island0171_q1fgwi.jpg"/>
             </div>
-            <div id="photo">
-
             </div>
-            <div className="text-body" id="story">
-                <p className="text-body">The First Date</p>
+            <div className="text-body">
+                <h3 className="story-heading">The First Date</h3>
                 <p className="subheader">After chatting on the in-app messaging platform, they decided to meet up at Lincoln Center to get tickets for a concert.<br/>They noticed an advertisement for 30 under 30 - three tickets for $30 each for young adults under 30. Three concerts are better than one, right?</p>
                 <p className="subheader">"So, I guess we're committing to at least three more dates with each other," joked Joe as they tucked the tickets into their pockets.</p>
                 <p className="subheader">Coffee, dinner, drinks, and two orders of late night dumplings in St. Marks later, they knew this was it.</p>

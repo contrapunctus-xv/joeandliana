@@ -8,7 +8,7 @@ const Navigation = ({ children }) => {
         <div>
             <Navbar default collapseOnSelect>
                 <Navbar.Header>
-                    <Navbar.Brand brand>
+                    <Navbar.Brand>
                         <a href="/">J <span className="fa fa-heart-o fa-fw" aria-hidden="true"></span> L</a>
                     </Navbar.Brand>
                     <Navbar.Toggle />
@@ -35,8 +35,8 @@ const Navigation = ({ children }) => {
             </Navbar>
             {children}
             <footer className="footer">
-                <div className="footer-text"><span className="fa fa-copyright fa-fw" aria-hidden="true"></span> J.Lim && L.Chin</div>
-                <div className="footer-text-two"><a href="https://github.com/contrapunctus-xv/joeandliana"><span className="fa fa-github fa-fw" aria-hidden="true"></span></a></div>
+                <div><span className="fa fa-copyright fa-fw" aria-hidden="true"></span> J. Lim &amp; L. Chin</div>
+                <div><a aria-label="Source on GitHub" href="https://github.com/contrapunctus-xv/joeandliana"><span className="fa fa-github fa-fw" aria-hidden="true"></span></a></div>
             </footer>
         </div>
     )

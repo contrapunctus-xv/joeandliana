@@ -21,7 +21,7 @@ if (!process.env.NODE_ENV) {
 }
 else if(process.env.NODE_ENV === 'production') {
     app.use(express.static('build'));
-    buildUrl = '';
+    buildUrl = '/';
 }
 
 const INDEX_PATH = path.resolve(__dirname,'../src/index.html.pug');

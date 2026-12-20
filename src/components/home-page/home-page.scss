@@ -1,35 +1,13 @@
 #homepage {
   text-align: center;
-  height: 100%;
-  margin: auto;
-}
-
-.header h1 {
-  font-size: 48px;
-  color: darksla;
-  font-family: "Dancing Script", cursive;
-  padding-bottom: 30px;
-}
-
-#photos {
-  position: relative;
-  top: 0;
-  left: 0;
-}
-
-.iceland {
-  background-color: ivory;
 }
 
 .iceland-photo {
-  display: block;
-  position: relative;
-  margin: auto;
-  height: auto;
-  padding: 12px;
   width: 70%;
-  top: 0;
-  left: 0;
-  border: 15px solid;
-  border-image: url('http://www.designbolts.com/wp-content/uploads/2013/02/Grunge-Seamless-Pattern-For-Website-Background.jpg') 25;
+}
+
+@media (max-width: 767px) {
+  .iceland-photo {
+    width: 100%;
+  }
 }

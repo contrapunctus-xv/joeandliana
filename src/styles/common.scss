@@ -1,7 +1,22 @@
+html, body {
+  height: 100%;
+}
+
 body {
-  padding-top: 50px;
-  margin: auto;
+  margin: 0;
   background-color: ivory;
+}
+
+// Keep the footer at the bottom of the window on short pages.
+#main > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page {
+  flex: 1 0 auto;
+  padding-bottom: 20px;
 }
 
 .container .header {
@@ -13,7 +28,8 @@ h1 {
   font-size: 48px;
   color: darkslategrey;
   font-family: "Dancing Script", cursive;
-  padding-bottom: 30px;
+  margin-top: 10px;
+  padding-bottom: 20px;
 }
 
 .text-body {
@@ -26,4 +42,43 @@ h1 {
   font-size: 16px;
   color: darkslategrey;
   font-family: "Overlock", cursive;
+}
+
+// Shared frame for all photos: scales down on small screens.
+.photo-frame {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 20px;
+  padding: 10px;
+  background-color: #fff;
+  border: 10px solid #8fa98b;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+// Portrait photos beside text (FAQ, Wedding Day Info, Our Story).
+.side-photo {
+  max-height: 500px;
+  width: auto;
+}
+
+.faq-email {
+  margin-top: 40px;
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 40px;
+    padding-bottom: 10px;
+  }
+
+  .text-body {
+    font-size: 18px;
+  }
+
+  .side-photo {
+    max-height: 380px;
+  }
 }
