@@ -1,3 +1,5 @@
-@import "styles/common.scss";
-@import "styles/variables.scss";
-@import "components/**/*.scss";
+@use "styles/common";
+@use "components/navigation/navigation";
+@use "components/home-page/home-page";
+@use "components/our-story/our-story";
+@use "components/contact-us/contact-us";

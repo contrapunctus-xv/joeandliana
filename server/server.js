@@ -1,32 +1,31 @@
-import express from 'express';
-import { devConfig as config} from '../webpack.config';
-import devMiddleware from 'webpack-dev-middleware';
-import hotMiddleware from 'webpack-hot-middleware';
-import { renderFile } from 'pug';
-import webpack from 'webpack';
-import path from 'path';
+const express = require('express');
+const path = require('path');
+const { renderFile } = require('pug');
 
 const app = express();
 let buildUrl;
 
 if (!process.env.NODE_ENV) {
+    const webpack = require('webpack');
+    const devMiddleware = require('webpack-dev-middleware');
+    const hotMiddleware = require('webpack-hot-middleware');
+    const config = require('../webpack.dev.config');
+
     const compiler = webpack(config);
     app.use(devMiddleware(compiler, {
-        noInfo: true,
         publicPath: config.output.publicPath
     }));
     app.use(hotMiddleware(compiler));
     buildUrl = config.output.publicPath;
-
 }
-else if(process.env.NODE_ENV === 'production') {
+else if (process.env.NODE_ENV === 'production') {
     app.use(express.static('build'));
     buildUrl = '/';
 }
 
-const INDEX_PATH = path.resolve(__dirname,'../src/index.html.pug');
-app.get('*', (request, response) => {
-    const layout = renderFile(INDEX_PATH, {__BUILD_URL__: buildUrl});
+const INDEX_PATH = path.resolve(__dirname, '../src/index.html.pug');
+app.use((request, response) => {
+    const layout = renderFile(INDEX_PATH, { __BUILD_URL__: buildUrl });
     response.send(layout);
 });
 

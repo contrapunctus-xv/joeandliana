@@ -1,40 +1,44 @@
-var assign = require('lodash.assign');
-var path = require('path');
-var webpack = require('webpack');
-var PATHS = {
+const path = require('path');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+
+const PATHS = {
     BUILD: path.join(__dirname, 'build', process.env.DEPLOY_TIMESTAMP || ''),
     LIB: path.join(__dirname, 'lib'),
     SOURCE: path.join(__dirname, 'src')
 };
-var ExtractTextPlugin = require('extract-text-webpack-plugin');
-const extractSass = new ExtractTextPlugin('main.css');
 
-var config = {
+const config = {
+    mode: 'production',
     entry: {
-        main: [path.join(PATHS.SOURCE, 'index.js')],
+        main: [path.join(PATHS.SOURCE, 'index.js')]
     },
     module: {
-        loaders: [
+        rules: [
             {
                 test: /\.js$/,
                 exclude: /node_modules/,
-                loader: 'babel'
+                use: 'babel-loader'
             },
             {
                 test: /\.scss$/,
-                loader: extractSass.extract('style', ['css', 'postcss', 'sass', 'import-glob'])
+                use: [
+                    MiniCssExtractPlugin.loader,
+                    'css-loader',
+                    {
+                        loader: 'postcss-loader',
+                        options: { postcssOptions: { plugins: ['autoprefixer'] } }
+                    },
+                    'sass-loader'
+                ]
             }
         ]
     },
-    postcss: [
-        require('autoprefixer')
-    ],
     resolve: {
         alias: {
             lib: PATHS.LIB,
             src: PATHS.SOURCE
         },
-        extensions: ['', '.js']
+        extensions: ['.js']
     },
     output: {
         filename: 'main.bundle.js',
@@ -42,22 +46,11 @@ var config = {
         publicPath: '/joeandliana/'
     },
     plugins: [
-        extractSass,
-        new webpack.DefinePlugin({
-            'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV)
-        })
-    ]
+        new MiniCssExtractPlugin({ filename: 'main.css' })
+    ],
+    performance: {
+        hints: false
+    }
 };
 
-var devConfig = assign({}, config, {
-    entry: [
-        'webpack-hot-middleware/client'
-    ].concat(config.entry.main),
-    plugins: [
-        new webpack.HotModuleReplacementPlugin(),
-        new webpack.NoErrorsPlugin()
-    ].concat(config.plugins)
-});
-
 module.exports = config;
-module.exports.devConfig = devConfig;
