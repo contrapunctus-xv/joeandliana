@@ -1,11 +1,12 @@
 import React from 'react';
+import Photo from '../photo/photo';
 
 const FAQ = () =>
     <div className="container page">
         <h1>FAQ</h1>
         <div className="row">
             <div className="col-md-5 col-md-push-7">
-                <img className="photo-frame side-photo" alt="Liana and Joseph" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499661478/joeandliana_DearStacey_Wedding_Photography_long_island0030_epq8d4.jpg"/>
+                <Photo className="photo-frame side-photo" alt="Liana and Joseph" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499661478/joeandliana_DearStacey_Wedding_Photography_long_island0030_epq8d4.jpg"/>
             </div>
             <div className="col-md-7 col-md-pull-5 text-body">
                 <h3>Where are we registered?</h3>

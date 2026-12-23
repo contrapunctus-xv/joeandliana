@@ -1,11 +1,12 @@
 import React from 'react';
+import Photo from '../photo/photo';
 
 const WeddingDayInfo = () =>
     <div className="container page">
         <h1>Wedding Day Info</h1>
         <div className="row">
             <div className="col-md-5 col-md-push-7">
-                <img className="photo-frame side-photo" alt="Liana and Joseph" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499658612/joeandliana_DearStacey_Wedding_Photography_long_island0165_y7oh5o.jpg"/>
+                <Photo className="photo-frame side-photo" alt="Liana and Joseph" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499658612/joeandliana_DearStacey_Wedding_Photography_long_island0165_y7oh5o.jpg"/>
             </div>
             <div className="col-md-7 col-md-pull-5 text-body">
                 <h3>When is the wedding?</h3>

@@ -1,4 +1,5 @@
 import React from 'react';
+import Photo from '../photo/photo';
 
 const OurStory = () =>
     <div className="container page" id="ourstory">
@@ -17,7 +18,7 @@ const OurStory = () =>
                 <p className="subheader">But then, a notice - "One of your bagels liked you!"<br/><br/></p>
             </div>
             <div className="col-md-5">
-                <img className="photo-frame side-photo" alt="Liana with raspberries" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499661351/joeandliana_DearStacey_Wedding_Photography_long_island0171_q1fgwi.jpg"/>
+                <Photo className="photo-frame side-photo" alt="Liana with raspberries" src="https://res.cloudinary.com/hfstexbmw/image/upload/v1499661351/joeandliana_DearStacey_Wedding_Photography_long_island0171_q1fgwi.jpg"/>
             </div>
             </div>
             <div className="text-body">
