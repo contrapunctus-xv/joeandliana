@@ -43,7 +43,7 @@ const config = {
     output: {
         filename: 'main.bundle.js',
         path: PATHS.BUILD,
-        publicPath: '/joeandliana/'
+        publicPath: '/'
     },
     plugins: [
         new MiniCssExtractPlugin({ filename: 'main.css' })

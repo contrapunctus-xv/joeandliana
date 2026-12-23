@@ -7,9 +7,9 @@
     "node": "26.x"
   },
   "scripts": {
-    "bundle": "webpack --mode production",
+    "bundle": "webpack --mode production && node scripts/build-html.js",
     "start": "node server",
-    "heroku-postbuild": "webpack --mode production --progress"
+    "deploy": "npm run bundle && scripts/deploy.sh"
   },
   "browserslist": [
     "defaults"
