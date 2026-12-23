@@ -15,3 +15,15 @@ The site is static and hosted on AWS Amplify Hosting (app `joeandliana`,
 branch `main`, region us-east-1) using manual zip deployments. A rewrite rule
 on the app sends paths without a file extension (e.g. `/faq`) to `/index.html`
 so client-side routing works.
+
+## Domain
+
+DNS for joeandliana.com is hosted at GoDaddy:
+
+| Type  | Name                                | Value                                                        |
+|-------|-------------------------------------|--------------------------------------------------------------|
+| CNAME | `_0c55206a39cf5197f5f9961aa83fc17e` | `_1a1aa1a0681cb934557725bbf8a0a5d9.wzccmgtwzk.acm-validations.aws.` (certificate validation; keep it) |
+| CNAME | `www`                               | `deh12nkz2v81x.cloudfront.net`                               |
+
+The bare domain uses GoDaddy domain forwarding (301, permanent) to
+`https://www.joeandliana.com`.
